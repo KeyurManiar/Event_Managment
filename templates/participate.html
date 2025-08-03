@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Participate in {{ event.name }}{% endblock %}
+{% block content %}
+<div class="bg-white rounded-lg shadow-lg p-8 max-w-xl mx-auto">
+    <h1 class="text-3xl font-bold mb-4 text-gray-800">Confirm Participation</h1>
+    <p class="text-xl text-gray-700 mb-2">You are about to register for:</p>
+    <h2 class="text-2xl font-semibold text-blue-600 mb-2">{{ event.name }}</h2>
+    <p class="text-gray-600 mb-4">{{ event.description }}</p>
+    <p class="text-gray-800 font-bold mb-2">Date: {{ event.date }}</p>
+    <p class="text-green-600 font-bold text-xl mb-6">Charge: ₹{{ event.charge }}</p>
+
+    <div class="text-center">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-4">Scan to Pay</h2>
+        <p class="text-gray-600 mb-4">Scan this QR code with any UPI app to pay the registration fee.</p>
+        <img src="{{ url_for('generate_qrcode', event_id=event.id) }}" alt="QR Code for payment" class="w-64 h-64 mx-auto border-4 border-gray-300 rounded-lg p-2">
+    </div>
+
+    <form action="{{ url_for('participate', event_id=event.id) }}" method="POST" class="mt-8">
+        <p class="text-lg font-medium text-center">After successful payment, click the button below to confirm your registration.</p>
+        <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg transition duration-300 mt-4">
+            I Have Paid
+        </button>
+    </form>
+</div>
+{% endblock %}

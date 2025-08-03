@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Event Management{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    <header class="bg-gray-800 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="text-xl font-bold">EventHub</a>
+            <nav>
+                <ul class="flex space-x-4">
+                    {% if 'student_id' in session %}
+                        <li><a href="{{ url_for('student_dashboard') }}" class="hover:text-gray-400">Dashboard</a></li>
+                        <li><a href="{{ url_for('student_logout') }}" class="hover:text-gray-400">Logout</a></li>
+                    {% elif 'admin_id' in session %}
+                        <li><a href="{{ url_for('admin_dashboard') }}" class="hover:text-gray-400">Admin Dashboard</a></li>
+                        <li><a href="{{ url_for('admin_logout') }}" class="hover:text-gray-400">Logout</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('student_login') }}" class="hover:text-gray-400">Student Login</a></li>
+                        <li><a href="{{ url_for('admin_login') }}" class="hover:text-gray-400">Admin Login</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container mx-auto p-4 flex-grow">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="bg-{{ 'green' if category == 'success' else 'red' }}-100 border border-{{ 'green' if category == 'success' else 'red' }}-400 text-{{ 'green' if category == 'success' else 'red' }}-700 px-4 py-3 rounded relative mb-4" role="alert">
+                        <span class="block sm:inline">{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="bg-gray-800 text-white p-4 text-center mt-auto">
+        <p>&copy; 2024 Event Management. All rights reserved.</p>
+    </footer>
+</body>
+</html>

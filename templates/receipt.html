@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Receipt{% endblock %}
+{% block content %}
+<div class="bg-white rounded-lg shadow-lg p-8 max-w-xl mx-auto text-center">
+    <h1 class="text-4xl font-bold text-green-600 mb-4">Payment Successful!</h1>
+    <p class="text-xl text-gray-700 mb-2">Thank you, <span class="font-semibold">{{ student_name }}</span>, for your registration.</p>
+    <p class="text-2xl font-semibold text-gray-800 mb-4">Event: {{ event.name }}</p>
+    <p class="text-green-600 font-bold text-xl mb-8">Amount Paid: ₹{{ event.charge }}</p>
+
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Your Event QR Code</h2>
+    <p class="text-gray-600 mb-4">Please present this QR code at the event entrance.</p>
+    <img src="{{ url_for('generate_qrcode', event_id=event.id) }}" alt="QR Code for event" class="w-64 h-64 mx-auto border-4 border-gray-300 rounded-lg p-2">
+    
+    <a href="{{ url_for('student_dashboard') }}" class="mt-8 inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Back to Dashboard</a>
+</div>
+{% endblock %}
